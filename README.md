@@ -73,7 +73,102 @@ leetcode 刷题知识库目录大纲见：[TOC][1]。
 - 复杂度与算法思路只写语言无关的通用说明，不要出现针对某一语言的描述
 - 图解、补充说明可选
 
-## 6. 引用
+## 6. 语言环境说明
+
+可以在 LeetCode 官方刷题的时候通过语言选项后边儿的叹号 `!` 查看当前语言运行环境的一些说明。
+
+![查看语言环境说明](./assets/26-12-06-13-23-31-34a31aaa.png) {w=470px}
+
+在这个 LeetCode kb 中，当前（2026）记录的算法题解实现主要用到了 C、JavaScript、Python，以下是这 3 门语言环境的官方说明截图与文字摘录。
+
+**写题解时请先读本节**：下列库 / 容器已由平台提供，能直接用就不要手搓同等数据结构（例如 C 侧哈希表优先用 `uthash` 或 STC `hmap`，不要自己实现链式哈希）。
+
+::: swiper
+
+![C](./assets/26-12-06-13-22-26-6ccbd80c.png) {w=588px}
+
+![JavaScript](./assets/26-12-06-13-22-05-d29118b3.png) {w=588px}
+
+![Python](./assets/26-12-06-13-22-51-04ebd149.png) {w=588px}
+
+:::
+
+### 6.1. C
+
+| 项目 | 内容 |
+| --- | --- |
+| 编译器 | GCC 14 |
+| 标准 | GNU11（≈ C11 + GNU 扩展） |
+| 编译选项 | `-O2`、`-g1`，并开启 AddressSanitizer（检测越界、use-after-free） |
+| 标准库 | 大部分标准库头文件已自动导入 |
+
+可用第三方 / 预设容器：
+
+- **GLib 2.0**：如 `GQueue`、`GTree` 等
+- **uthash**：`"uthash.h"` **已默认导入**，可直接做哈希表运算（`HASH_ADD` / `HASH_FIND` / `HASH_ITER` / `HASH_DEL` 等）
+- **STC v5.0**：类型安全容器，含 `vec`、`deque`、`list`、`hmap`、`hset`、`smap`（有序表）、`sset`、`pqueue`（堆）、`cstr`（字符串）等
+  - **未默认导入**：先 `#define i_type 类型名, 元素类型...`，再 `#include` 对应头文件；同一头文件可用不同类型多次导入
+  - 用法以 STC v5.0 文档为准
+
+示例（最小堆 / 哈希计数，官方环境说明原文）：
+
+```c
+#define i_type MinHeap, int
+#define i_cmp -c_default_cmp   /* 默认是最大堆，取反后为最小堆 */
+#include <stc/pqueue.h>
+
+MinHeap heap = {0};
+MinHeap_push(&heap, 3);
+int top = *MinHeap_top(&heap);
+MinHeap_pop(&heap);
+MinHeap_drop(&heap);
+```
+
+```c
+#define i_type Counter, int, int   /* 类型名, 键类型, 值类型 */
+#include <stc/hmap.h>
+
+Counter cnt = {0};
+Counter_insert(&cnt, x, 0).ref->second++;
+const Counter_value *v = Counter_get(&cnt, x);   /* 不存在时为 NULL */
+c_foreach (it, Counter, cnt) {
+    printf("%d: %d\n", it.ref->first, it.ref->second);
+}
+Counter_drop(&cnt);
+```
+
+### 6.2. JavaScript
+
+| 项目 | 内容 |
+| --- | --- |
+| 运行时 | Node.js 26.12.1 |
+| 默认库 | `lodash.js@4.17.21` 已默认包含 |
+
+可用 `@datastructures-js/*` 提供的数据结构：
+
+| 包 | 版本 | 备注 |
+| --- | --- | --- |
+| `@datastructures-js/deque` | 1.0.8 | 可直接用 |
+| `@datastructures-js/heap` | 4.3.7 | 可直接用 |
+| `@datastructures-js/priority-queue` | 6.3.5 | 可直接用 |
+| `@datastructures-js/linked-list` | 6.1.4 | 可直接用 |
+| `@datastructures-js/queue` | 4.3.0 | 可直接用 |
+| `@datastructures-js/set` | 4.2.2 | 可直接用 |
+| `@datastructures-js/stack` | 3.1.6 | 可直接用 |
+| `@datastructures-js/binary-search-tree` | 5.4.0 | **需手动导入**（变量名可能与题目冲突） |
+| `@datastructures-js/trie` | 4.2.3 | **需手动导入** |
+| `@datastructures-js/graph` | 5.3.1 | **需手动导入** |
+
+### 6.3. Python
+
+| 项目 | 内容 |
+| --- | --- |
+| 版本 | Python 3.14 |
+| 自动导入 | 大部分常用库已自动导入，如 `array`、`bisect`、`collections` |
+| 其他库 | 需要时自行 `import` |
+| 有序 Map / TreeMap | 可用 `sortedcontainers`（亦适用于有序集合等场景） |
+
+## 7. 引用
 
 - [TOC][1]
 - [Excalidraw][2]
