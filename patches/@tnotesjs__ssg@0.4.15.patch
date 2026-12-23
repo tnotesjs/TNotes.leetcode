@@ -1,0 +1,34 @@
+diff --git a/src/client/App.vue b/src/client/App.vue
+index 31ff58ed53394529b87c2b556aa2b1d6b97a4b2d..2224379aafc320e841db7284a2851a3f96398e8e 100644
+--- a/src/client/App.vue
++++ b/src/client/App.vue
+@@ -45,6 +45,7 @@
+     <div class="tn-site-body" :inert="searchOpen">
+       <div v-if="mobileOpen" class="tn-sidebar-mask" @click="mobileOpen = false" />
+       <SidebarNav
++        v-if="showSidebarTree"
+         :items="site.sidebar"
+         :active-route="activeRoute"
+         :base="site.base"
+@@ -54,6 +55,9 @@
+         @resize="sidebarWidth = $event"
+         @click="closeDrawerOnPick"
+       />
++      <aside v-else id="site-sidebar" class="tn-site-sidebar" aria-label="笔记目录">
++        <a class="tn-site-sidebar-link" :href="site.base">查看完整笔记目录</a>
++      </aside>
+       <button
+         type="button"
+         class="tn-sidebar-handle"
+@@ -488,6 +492,11 @@ watch(searchOpen, async (open) => {
+ // (server emits anchors, client expects a v-if comment and the walk drifts).
+ const mounted = ref(false)
+ 
++// On this large KB, repeating the full 2.5 MB tree in every note exceeds the
++// GitHub Pages limit. Keep the no-script catalog on the home page and mount the
++// same interactive sidebar on notes after hydration.
++const showSidebarTree = computed(() => isHome.value || mounted.value)
++
+ const pageCache = new Map<string, NotePagePayload>()
+ let navSeq = 0
+ 
