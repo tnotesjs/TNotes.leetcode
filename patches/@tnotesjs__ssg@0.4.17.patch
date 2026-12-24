@@ -1,5 +1,4 @@
 diff --git a/src/client/App.vue b/src/client/App.vue
-index 31ff58ed53394529b87c2b556aa2b1d6b97a4b2d..2224379aafc320e841db7284a2851a3f96398e8e 100644
 --- a/src/client/App.vue
 +++ b/src/client/App.vue
 @@ -45,6 +45,7 @@
@@ -20,7 +19,7 @@ index 31ff58ed53394529b87c2b556aa2b1d6b97a4b2d..2224379aafc320e841db7284a2851a3f
        <button
          type="button"
          class="tn-sidebar-handle"
-@@ -488,6 +492,11 @@ watch(searchOpen, async (open) => {
+@@ -512,6 +516,11 @@
  // (server emits anchors, client expects a v-if comment and the walk drifts).
  const mounted = ref(false)
  
