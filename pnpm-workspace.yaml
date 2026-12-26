@@ -6,5 +6,3 @@ minimumReleaseAgeExclude:
   - '@tnotesjs/kb'
   - '@tnotesjs/ssg'
   - '@tnotesjs/mindmap-core'
-patchedDependencies:
-  '@tnotesjs/ssg@0.4.17': patches/@tnotesjs__ssg@0.4.17.patch
