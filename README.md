@@ -36,7 +36,7 @@ leetcode 刷题知识库目录大纲见：[TOC][1]。
 
 如果是在 VSCode/Cursor 这样的 IDE 中编辑的话，通过 [VSCode 中的 Excalidraw 插件（作者 pomdtr）][3] 可以直接打开 `assets/*.excalidraw` 文件进行二次编辑，然后重新导出新的 svg，替换旧图。
 
-![](https://cdn.jsdelivr.net/gh/tnotesjs/imgs-2026@main/2026-08-05-22-01-33.png) {w=424px}
+![](./assets/26-12-26-10-31-33-d8ffeb07.png) {w=424px}
 
 ## 5. 题解书写格式统一规范
 
